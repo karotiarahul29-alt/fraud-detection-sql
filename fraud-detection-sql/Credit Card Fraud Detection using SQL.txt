@@ -1,0 +1,100 @@
+Credit Card Fraud Detection using SQL
+
+##Project Overview
+
+This project focuses on detecting fraudulent credit card transactions using SQL for data analysis.
+The goal is to identify suspicious patterns and highlight fraud-prone transactions using rule-based analysis, similar to what is used in fintech and banking companies.
+
+##Objectives
+
+Analyze large-scale credit card transaction data
+
+Identify fraud vs legitimate transactions
+
+Apply SQL-based fraud detection rules
+
+Visualize fraud insights using Power BI
+
+Build a portfolio-ready project for fintech/data analyst role
+
+
+##Tools & Technologies
+
+Database: MySQL
+
+Query Language: SQL
+
+Dataset Source: Kaggle
+
+Version Control: GitHub
+
+##Dataset Description
+
+The dataset contains credit card transactions made by European cardholders.
+
+Key Columns:
+
+Time – Time elapsed since first transaction
+
+Amount – Transaction amount
+
+V1 to V28 – Anonymized features (PCA transformed for privacy)
+
+Class – Target variable
+
+0 → Legitimate transaction
+
+1 → Fraudulent transaction
+
+Note:
+V1–V28 are anonymized PCA components. Their original business meaning is not disclosed.
+In this project, they are treated as behavioral and anomaly indicators based on statistical patterns.
+
+
+#3SQL Analysis Performed
+    Data Overview
+     Total number of transactions
+     Fraud vs Legitimate transaction count
+     Fraud percentage analysis
+
+#Fraud Detection Rules
+ High-value transaction analysis
+ Fraud distribution by transaction amount range
+ Identification of anomaly-heavy PCA features (e.g., V14, V10)
+ Pattern-based fraud segmentation
+
+Example SQL Rule:
+
+SELECT
+CASE
+    WHEN Amount < 50 THEN 'Low'
+    WHEN Amount BETWEEN 50 AND 200 THEN 'Medium'
+    ELSE 'High'
+END AS amount_range,
+COUNT(*) AS total_txn,
+SUM(Class) AS fraud_txn
+FROM transactions
+GROUP BY amount_range;
+
+
+##Key Insights
+    
+     Fraudulent transactions form a very small percentage of total transactions
+     High anomaly scores (certain PCA features) strongly correlate with fraud
+     Medium and high-value transactions show higher fraud concentration
+     Rule-based SQL analysis is effective for initial fraud screening
+
+
+##Use Case in Fintech
+
+  This project simulates real-world fintech fraud analysis by:
+  Using SQL for backend data investigation
+  Applying rule-based fraud detection logic
+  Presenting insights via dashboards for business teams
+
+Dataset Source
+Kaggle – Credit Card Fraud Detection Dataset
+
+
+Rahul Kumar
+(SQL | Data Analysis | Fintech Projects)
